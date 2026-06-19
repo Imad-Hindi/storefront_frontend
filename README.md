@@ -35,8 +35,8 @@ A professional Angular e-commerce storefront frontend that integrates with a Nod
 ## Installation
 
 ```bash
-git clone <repository-url>
-cd mystore
+git clone https://github.com/Imad-Hindi/storefront_frontend.git
+cd storefront_frontend
 npm install
 ```
 
@@ -45,6 +45,7 @@ npm install
 ### Development Server
 
 ```bash
+ng build
 ng serve
 ```
 
@@ -110,22 +111,12 @@ src/
 - **Child → Parent**: `@Output()` + `EventEmitter` for add-to-cart, quantity changes, and removals
 - **Sibling components**: Shared services (CartService, ToastService)
 
-
 ### Checkout Flow
 
 1. User adds products to cart from product list or details page
 2. User navigates to `/cart` and fills out the checkout form
 3. On submit, `OrderService` creates an order and adds cart products via API
 4. Cart is cleared and user is redirected to `/success` with order confirmation
-
-## Screenshots
-
-Place screenshots in `docs/screenshots/`:
-
-- `product-list.png` — Product grid page
-- `product-details.png` — Product detail page
-- `cart.png` — Shopping cart with checkout form
-- `order-success.png` — Order confirmation page
 
 ## License
 This project uses the ISC license.
