@@ -1,0 +1,12 @@
+<div class="checkout-page">
+  <h2 class="checkout-page__title">Checkout</h2>
+
+  <div class="checkout-page__summary" *ngIf="cartTotal$ | async as total">
+    <p>Order total: <strong>${{ total | number: '1.2-2' }}</strong></p>
+    <p class="checkout-page__items">{{ cartItems.length }} item(s)</p>
+  </div>
+
+  <app-checkout-form (checkoutSubmit)="onCheckoutSubmit($event)"></app-checkout-form>
+
+  <a routerLink="/cart" class="checkout-page__back">← Back to cart</a>
+</div>

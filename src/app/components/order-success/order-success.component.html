@@ -1,0 +1,11 @@
+<div class="order-success" *ngIf="confirmation">
+  <h2 class="order-success__title">Success! 🎉</h2>
+  <p class="order-success__message">
+    Thank you, <strong>{{ confirmation.customerName }}</strong>!
+  </p>
+  <p class="order-success__total">
+    Your <strong>${{ confirmation.total | number: '1.2-2' }}</strong> order is confirmed!
+  </p>
+  <p class="order-success__shipping">Please allow 1-3 business day(s) for shipping.</p>
+  <a routerLink="/products" class="btn btn-primary order-success__btn">Back to product list</a>
+</div>

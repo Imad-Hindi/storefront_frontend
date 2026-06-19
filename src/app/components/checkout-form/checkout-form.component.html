@@ -1,0 +1,68 @@
+<form #checkoutForm="ngForm" class="checkout-form" (ngSubmit)="onSubmit(checkoutForm)" novalidate>
+  <div class="checkout-form__group">
+    <label for="fullName">Full name</label>
+    <input
+      type="text"
+      id="fullName"
+      name="fullName"
+      class="checkout-form__input"
+      placeholder="(minimum 3 characters)"
+      [(ngModel)]="checkoutData.fullName"
+      required
+      minlength="3"
+      #fullName="ngModel"
+    />
+    <span class="checkout-form__error" *ngIf="fullName.invalid && fullName.touched">
+      <span *ngIf="fullName.errors?.['required']">Full name is required.</span>
+      <span *ngIf="fullName.errors?.['minlength']">Name must be at least 3 characters.</span>
+    </span>
+  </div>
+
+  <div class="checkout-form__group">
+    <label for="address">Address</label>
+    <input
+      type="text"
+      id="address"
+      name="address"
+      class="checkout-form__input"
+      placeholder="(minimum 6 characters)"
+      [(ngModel)]="checkoutData.address"
+      required
+      minlength="6"
+      #address="ngModel"
+    />
+    <span class="checkout-form__error" *ngIf="address.invalid && address.touched">
+      <span *ngIf="address.errors?.['required']">Address is required.</span>
+      <span *ngIf="address.errors?.['minlength']">Address must be at least 6 characters.</span>
+    </span>
+  </div>
+
+  <div class="checkout-form__group">
+    <label for="creditCard">Credit card number</label>
+    <input
+      type="text"
+      id="creditCard"
+      name="creditCard"
+      class="checkout-form__input"
+      placeholder="(16-digit number)"
+      [(ngModel)]="checkoutData.creditCard"
+      required
+      pattern="^\d{16}$"
+      maxlength="16"
+      #creditCard="ngModel"
+    />
+    <span class="checkout-form__error" *ngIf="creditCard.invalid && creditCard.touched">
+      <span *ngIf="creditCard.errors?.['required']">Credit card number is required.</span>
+      <span *ngIf="creditCard.errors?.['pattern']">Enter a valid 16-digit card number.</span>
+    </span>
+    <p class="checkout-form__note">We'll never share your payment details with anyone else.</p>
+  </div>
+
+  <button
+    type="submit"
+    class="btn btn-primary checkout-form__submit"
+    [disabled]="checkoutForm.invalid || submitting"
+  >
+    {{ submitting ? 'Processing...' : 'Submit' }}
+  </button>
+</form>

@@ -1,0 +1,3 @@
+<span class="cart-badge" *ngIf="(cartCount$ | async) as count">
+  <span class="cart-badge__count" *ngIf="count > 0">{{ count }}</span>
+</span>

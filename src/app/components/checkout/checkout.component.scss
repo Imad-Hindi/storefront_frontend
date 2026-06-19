@@ -1,0 +1,39 @@
+.checkout-page {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.checkout-page__title {
+  margin: 0 0 24px;
+  color: #333;
+}
+
+.checkout-page__summary {
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border: 1px solid #e8e8e8;
+
+  p {
+    margin: 0 0 4px;
+    color: #333;
+  }
+}
+
+.checkout-page__items {
+  color: #666 !important;
+  font-size: 0.9rem;
+}
+
+.checkout-page__back {
+  display: inline-block;
+  margin-top: 24px;
+  color: #1976d2;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

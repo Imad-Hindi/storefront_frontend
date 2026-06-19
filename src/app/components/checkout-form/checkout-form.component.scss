@@ -1,0 +1,53 @@
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-weight: 500;
+    color: #333;
+    font-size: 0.95rem;
+  }
+}
+
+.checkout-form__input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #00acc1;
+    box-shadow: 0 0 0 2px rgba(0, 172, 193, 0.2);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: #e53935;
+  }
+}
+
+.checkout-form__error {
+  color: #e53935;
+  font-size: 0.85rem;
+}
+
+.checkout-form__note {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.checkout-form__submit {
+  align-self: flex-start;
+  min-width: 120px;
+  margin-top: 8px;
+}

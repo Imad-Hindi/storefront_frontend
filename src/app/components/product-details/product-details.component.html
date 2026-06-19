@@ -1,0 +1,32 @@
+<div class="product-details" *ngIf="loading">
+  <div class="product-details__skeleton"></div>
+</div>
+
+<div class="product-details__error" *ngIf="error && !loading">
+  <p>{{ error }}</p>
+  <a routerLink="/products" class="product-details__back">← Back to product list</a>
+</div>
+
+<div class="product-details" *ngIf="product && !loading">
+  <div class="product-details__image-col">
+    <img [src]="product.imageUrl" [alt]="product.name" class="product-details__image" />
+  </div>
+  <div class="product-details__info-col">
+    <h2 class="product-details__title">{{ product.name }}</h2>
+    <p class="product-details__price">${{ product.price | number: '1.2-2' }}</p>
+    <p class="product-details__description">{{ product.description }}</p>
+    <p class="product-details__category"><strong>Category:</strong> {{ product.category }}</p>
+    <select
+      class="product-details__select"
+      [(ngModel)]="quantity"
+      (ngModelChange)="quantity = $event"
+      aria-label="Quantity"
+    >
+      <option *ngFor="let option of quantityOptions" [value]="option">{{ option }}</option>
+    </select>
+    <button type="button" class="btn btn-primary product-details__btn" (click)="onAddToCart()">
+      Add to cart
+    </button>
+    <a routerLink="/products" class="product-details__back">← Back to product list</a>
+  </div>
+</div>

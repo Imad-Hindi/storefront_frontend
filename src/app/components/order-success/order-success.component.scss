@@ -1,0 +1,35 @@
+.order-success {
+  text-align: center;
+  padding: 64px 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.order-success__title {
+  font-size: 2.5rem;
+  color: #26a69a;
+  margin: 0 0 24px;
+  font-weight: 400;
+}
+
+.order-success__message {
+  font-size: 1.25rem;
+  margin: 0 0 8px;
+  color: #333;
+}
+
+.order-success__total {
+  font-size: 1.25rem;
+  margin: 0 0 16px;
+  color: #333;
+}
+
+.order-success__shipping {
+  color: #666;
+  margin: 0 0 32px;
+  font-size: 0.95rem;
+}
+
+.order-success__btn {
+  min-width: 200px;
+}
