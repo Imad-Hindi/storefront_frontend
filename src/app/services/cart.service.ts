@@ -12,7 +12,7 @@ export class CartService {
   private cartItemsSubject = new BehaviorSubject<CartItem[]>(this.loadFromStorage());
   cartItems$ = this.cartItemsSubject.asObservable();
 
-  constructor() {}
+  constructor() { }
 
   getCartItems(): CartItem[] {
     return this.cartItemsSubject.getValue();
@@ -45,7 +45,7 @@ export class CartService {
     if (existingIndex > -1) {
       items[existingIndex] = {
         ...items[existingIndex],
-        quantity: items[existingIndex].quantity + quantity
+        quantity: Number(items[existingIndex].quantity) + Number(quantity)
       };
     } else {
       items.push({ product, quantity });

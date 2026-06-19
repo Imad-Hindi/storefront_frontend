@@ -4,12 +4,7 @@
   </a>
   <a [routerLink]="['/products', product.id]" class="product-card__name">{{ product.name }}</a>
   <p class="product-card__price">${{ product.price | number: '1.2-2' }}</p>
-  <select
-    class="product-card__select"
-    [(ngModel)]="quantity"
-    (ngModelChange)="quantity = $event"
-    aria-label="Quantity"
-  >
+  <select class="product-card__select" [(ngModel)]="quantity" (ngModelChange)="quantity = $event" aria-label="Quantity">
     <option *ngFor="let option of quantityOptions" [value]="option">{{ option }}</option>
   </select>
   <button type="button" class="btn btn-primary product-card__btn" (click)="onAddToCart()">
